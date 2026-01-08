@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SONIC RUSH | Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron', sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* PANEL */
+.settings-panel{
+  width:420px;
+  padding:40px;
+  border-radius:30px;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(0,234,255,0.5);
+  box-shadow:0 0 45px rgba(0,234,255,0.4);
+}
+
+.settings-panel h2{
+  text-align:center;
+  font-size:2.2rem;
+  color:#00eaff;
+  margin-bottom:30px;
+  text-shadow:0 0 20px #00eaff;
+}
+
+/* ROW */
+.setting{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:18px 0;
+}
+
+/* TOGGLE */
+.toggle{
+  width:54px;
+  height:26px;
+  background:#333;
+  border-radius:30px;
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.toggle::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:4px;
+  width:20px;
+  height:20px;
+  background:#00eaff;
+  border-radius:50%;
+  transition:0.3s;
+}
+
+.toggle.active{
+  background:#00eaff;
+}
+
+.toggle.active::after{
+  left:30px;
+  background:#000;
+}
+
+/* RANGE */
+input[type="range"]{
+  width:160px;
+}
+
+/* SELECT */
+select{
+  background:#000;
+  color:#00eaff;
+  border:1px solid #00eaff;
+  padding:6px 12px;
+  border-radius:20px;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  margin-top:30px;
+  padding:14px;
+  border-radius:40px;
+  border:2px solid #00eaff;
+  background:transparent;
+  color:#00eaff;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.btn:hover{
+  background:#00eaff;
+  color:#000;
+  box-shadow:0 0 25px #00eaff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="settings-panel">
+  <h2>SETTINGS</h2>
+
+  <div class="setting">
+    <span>Music</span>
+    <div id="musicToggle" class="toggle"></div>
+  </div>
+
+  <div class="setting">
+    <span>Sound Effects</span>
+    <div id="sfxToggle" class="toggle"></div>
+  </div>
+
+  <div class="setting">
+    <span>Volume</span>
+    <input id="volumeRange" type="range" min="0" max="100">
+  </div>
+
+  <div class="setting">
+    <span>Graphics</span>
+    <select id="graphicsSelect">
+      <option value="high">HIGH</option>
+      <option value="low">LOW</option>
+    </select>
+  </div>
+
+  <button class="btn" onclick="saveSettings()">SAVE & BACK</button>
+</div>
+
+<script>
+/* LOAD SETTINGS */
+const settings = {
+  music: JSON.parse(localStorage.getItem("music")) ?? true,
+  sfx: JSON.parse(localStorage.getItem("sfx")) ?? true,
+  volume: localStorage.getItem("volume") ?? 40,
+  graphics: localStorage.getItem("graphics") ?? "high"
+};
+
+const musicToggle = document.getElementById("musicToggle");
+const sfxToggle = document.getElementById("sfxToggle");
+const volumeRange = document.getElementById("volumeRange");
+const graphicsSelect = document.getElementById("graphicsSelect");
+
+/* APPLY */
+if(settings.music) musicToggle.classList.add("active");
+if(settings.sfx) sfxToggle.classList.add("active");
+volumeRange.value = settings.volume;
+graphicsSelect.value = settings.graphics;
+
+/* TOGGLES */
+musicToggle.onclick = () => musicToggle.classList.toggle("active");
+sfxToggle.onclick = () => sfxToggle.classList.toggle("active");
+
+/* SAVE */
+function saveSettings(){
+  localStorage.setItem("music", musicToggle.classList.contains("active"));
+  localStorage.setItem("sfx", sfxToggle.classList.contains("active"));
+  localStorage.setItem("volume", volumeRange.value);
+  localStorage.setItem("graphics", graphicsSelect.value);
+
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
